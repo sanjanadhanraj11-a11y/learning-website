@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>LearnHub</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #f5f3ff;
+}
+
+header {
+    background: #6045a5;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+nav {
+    background: #33245c;
+    padding: 15px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 15px;
+}
+
+.hero {
+    text-align: center;
+    padding: 45px 15px;
+}
+
+.hero h1 {
+    color: #6045a5;
+}
+
+input {
+    padding: 12px;
+    width: 65%;
+    border: 1px solid #aaa;
+    border-radius: 8px;
+}
+
+.courses {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    padding: 25px;
+}
+
+.card {
+    background: white;
+    width: 230px;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 2px 8px #ddd;
+}
+
+.card h2 {
+    color: #6045a5;
+}
+
+button {
+    background: #6045a5;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.contact {
+    text-align: center;
+    padding: 30px;
+    background: white;
+}
+
+footer {
+    background: #33245c;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>📚 LearnHub</h1>
+    <p>Learn Today, Lead Tomorrow</p>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#courses">Courses</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<section class="hero" id="home">
+    <h1>Welcome to LearnHub!</h1>
+    <h3>Improve Your Skills With Online Courses</h3>
+
+    <input type="text" id="search"
+    placeholder="Search for a course..."
+    onkeyup="searchCourses()">
+</section>
+
+<h2 style="text-align:center;">Our Courses</h2>
+
+<section class="courses" id="courses">
+
+    <div class="card">
+        <h2>💻</h2>
+        <h3>Web Development</h3>
+        <p>Learn HTML, CSS and JavaScript.</p>
+        <button onclick="enroll('Web Development')">
+        Enroll Now</button>
+    </div>
+
+    <div class="card">
+        <h2>☕</h2>
+        <h3>Java Programming</h3>
+        <p>Learn Java from the basics.</p>
+        <button onclick="enroll('Java Programming')">
+        Enroll Now</button>
+    </div>
+
+    <div class="card">
+        <h2>📊</h2>
+        <h3>Data Science</h3>
+        <p>Explore data and analytics.</p>
+        <button onclick="enroll('Data Science')">
+        Enroll Now</button>
+    </div>
+
+    <div class="card">
+        <h2>🎨</h2>
+        <h3>Graphic Design</h3>
+        <p>Learn creative designing skills.</p>
+        <button onclick="enroll('Graphic Design')">
+        Enroll Now</button>
+    </div>
+
+</section>
+
+<section class="contact" id="contact">
+    <h2>Contact Us</h2>
+    <p>Email: learnhub@gmail.com</p>
+    <p>Thank you for visiting LearnHub!</p>
+</section>
+
+<footer>
+    <p>© 2026 LearnHub. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+function enroll(course) {
+    alert("You selected " + course + "!");
+}
+
+function searchCourses() {
+
+    let search = document.getElementById("search")
+    .value.toLowerCase();
+
+    let cards = document.getElementsByClassName("card");
+
+    for(let i = 0; i < cards.length; i++) {
+
+        let name = cards[i].getElementsByTagName("h3")[0]
+        .innerText.toLowerCase();
+
+        cards[i].style.display =
+        name.includes(search) ? "block" : "none";
+    }
+}
+
+</script>
+
+</body>
+</html>
